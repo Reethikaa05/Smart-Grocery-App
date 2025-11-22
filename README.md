@@ -1,14 +1,61 @@
-# Recipe Recommender with Gemini on Android
+# 📱 Smart Grocery App
+### Offline OCR + On-Device LLM Powered Recipe Generator
 
-A large language model [LLM](https://cloud.google.com/ai/llms?hl=en)  is a statistical language model, trained on a massive amount of data, that can be used to generate and translate text and other content and perform other natural language processing (NLP) tasks. LLMs are typically based on deep learning architectures, such as the [Transformer](https://arxiv.org/abs/1706.03762) developed by Google in 2017, and can be trained on billions of text and other content.
+## 🧾 Overview
+The Smart Grocery App is an offline, AI-powered Android application that transforms handwritten grocery lists into structured ingredients and suggests recipes using an on-device LLM.
+Everything runs locally, ensuring privacy, speed, and reliability even without an internet connection.
 
-Google offers an LLM called Gemini
+## ✨ Features
+### 🔍 1. On-Device OCR (Offline)
+- Capture handwritten grocery lists using the camera
+- Run OCR using a local ML Kit or TFLite model
+- Pre-processing includes rotation, noise correction, and brightness adjustments
+- Extract text entirely offline
 
-[Gemini](https://blog.google/technology/ai/google-gemini-ai/#sundar-note) is the result of large-scale collaborative efforts by teams across Google, including our colleagues at Google Research. It was built from the ground up to be multimodal, which means it can generalize and seamlessly understand, operate across, and combine different types of information including text, code, audio, image, and video.
+### 🧂 2. Smart Ingredient Structuring
+- Convert raw OCR text into structured items
+- Automatically extract: Item Name, Quantity, Unit
+- Users can edit/modify extracted ingredients in the UI
 
-[The Vertex AI Gemini API](https://firebase.google.com/docs/vertex-ai) gives you access to the latest generative AI models from Google: the Gemini models. If you need to call the Vertex AI Gemini API directly from your mobile or web app – rather than server-side — you can use the Vertex AI for Firebase SDKs
+### 🤖 3. On-Device Recipe Generation (Local LLM)
+- Uses a quantized lightweight LLM stored inside the app
+- Generates recipes from ingredient lists
+- Runs on background threads using Kotlin Coroutines
+- Outputs predictable JSON format for rendering
 
-This App uses the Gemini API on Android to recommend recipes with multiple parameters. There is also a parameter to send an image and get recommendations based on it.
+### 📱 4. Modern Jetpack Compose UI
+- Intuitive and responsive design
+- Camera preview + cropping
+- Editable ingredient list view
+- Recipe cards with ingredients & step-by-step instructions
+
+### 🔐 5. Secure Local Storage
+- Stores previous scans and generated recipes
+- Uses Android Keystore for encryption
+- No data leaves the device
+
+## 🏗️ Architecture
+- MVVM
+- Repository Pattern
+- Use Cases
+- Jetpack Compose
+- Coroutines + StateFlow
+- Hilt Dependency Injection
+
+## 🧠 Technology Stack
+| Layer                | Technologies                  |
+| -------------------- | ----------------------------- |
+| **Language**         | Kotlin                        |
+| **UI Framework**     | Jetpack Compose               |
+| **State Management** | ViewModel + StateFlow         |
+| **OCR**              | ML Kit / TFLite               |
+| **Local LLM**        | Quantized GGUF / TFLite model |
+| **Storage**          | Room / Encrypted Shared Prefs |
+| **Security**         | Android Keystore              |
+| **Async**            | Kotlin Coroutines             |
+
+
+## Screenshot
 
 <img src="https://github.com/user-attachments/assets/1a3544bf-caf3-4f67-b33d-7fdf935057ff" width="300" height="650">
 
@@ -71,24 +118,7 @@ Now you can run an LLM on your mobile with [MediPipe](https://ai.google.dev/edge
 
 <img src="https://github.com/user-attachments/assets/3de579fe-3494-4ddc-9fad-3d4b2b44587d" width="300" height="650">
 
-Made with ❤ by  [jggomez](https://devhack.co).
 
-[![Twitter Badge](https://img.shields.io/badge/-@jggomezt-1ca0f1?style=flat-square&labelColor=1ca0f1&logo=twitter&logoColor=white&link=https://twitter.com/jggomezt)](https://twitter.com/jggomezt)
-[![Linkedin Badge](https://img.shields.io/badge/-jggomezt-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/jggomezt/)](https://www.linkedin.com/in/jggomezt/)
-[![Medium Badge](https://img.shields.io/badge/-@jggomezt-03a57a?style=flat-square&labelColor=000000&logo=Medium&link=https://medium.com/@jggomezt)](https://medium.com/@jggomezt)
+## 🤝 Contribution
 
-## License
-
-    Copyright 2024 Juan Guillermo Gómez
-
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
-    You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-    Unless required by applicable law or agreed to in writing, software
-    distributed under the License is distributed on an "AS IS" BASIS,
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    See the License for the specific language governing permissions and
-    limitations under the License.
+Contributions and feature requests are welcome!
